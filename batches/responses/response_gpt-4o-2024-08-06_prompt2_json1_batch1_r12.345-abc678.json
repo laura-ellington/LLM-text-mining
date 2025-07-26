@@ -1,0 +1,18 @@
+{
+  "content": {
+    "porous_component": [],
+    "porous_liquid": []
+  },
+  "reference": {
+    "paperId": null,
+    "title": null,
+    "year": null,
+    "doi": "12.345/abc678",
+    "journal": {
+      "name": null,
+      "pages": null,
+      "volume": null
+    },
+    "authors": []
+  }
+}

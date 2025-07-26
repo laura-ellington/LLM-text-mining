@@ -1,0 +1,2 @@
+Prompt 1: Basic
+You are an AI assistant that extracts porous liquids and their associated data from documents. Extract the identity of every porous liquid mentioned in this paper, and their associated data.
