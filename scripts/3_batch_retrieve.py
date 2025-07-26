@@ -3,9 +3,9 @@ client = OpenAI()
 
 # Script to get output file of extracted data from the LLM
 # Update with the output_file_id, which you can find by running 2_batch_status, and your desired output filename
-output_file_id = "file-UB9b2funvhp9q2MTBZr25K"
+output_file_id = "file-54123"
 output_filename = "output_gpt-4o-2024-08-06_prompt2_json1_batch1.jsonl"
-# 54123
+
 # get output
 file_output = client.files.content(output_file_id)
 
