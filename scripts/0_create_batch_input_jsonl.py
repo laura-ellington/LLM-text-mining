@@ -148,7 +148,7 @@ def create_batch_input(json_version: str):
             # Extract DOI from filename by removing .json extension
             doi = paper[:-5]
             # Get paper content
-            paper_string = get_sections(os.path.join('papers', paper))
+            paper_string = get_sections(os.path.join('papers/json', paper))
             # Create batch request
             batch_request = create_batch_request(str(doi), prompt_string, paper_string, json_string)
             # Count tokens accurately using tiktoken
@@ -175,7 +175,7 @@ def create_batch_input(json_version: str):
 
 def get_papers_from_directory() -> list:
     """Get list of paper JSON files from papers directory"""
-    papers_dir = 'papers'
+    papers_dir = 'papers/json'
     return [f for f in os.listdir(papers_dir) if f.endswith('.json')]
 
 if __name__ == "__main__":
