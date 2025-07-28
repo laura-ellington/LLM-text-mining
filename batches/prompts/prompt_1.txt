@@ -1,2 +1,2 @@
-Prompt 1: Basic
-You are an AI assistant that extracts porous liquids and their associated data from documents. Extract the identity of every porous liquid mentioned in this paper, and their associated data.
+Prompt 1: Default prompt
+You are an AI assistant that extracts data from documents. Extract data from the following document and return it in JSON format according to the JSON schema provided. If a value is not stated in the document, provide null.

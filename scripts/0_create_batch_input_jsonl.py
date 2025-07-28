@@ -14,6 +14,7 @@ prompt_version = "2" # Prompt version to use
 # You can also update these, but recommend leave as is
 max_completion_tokens = "16384" # Recommend 16384. An upper bound for the number of tokens that can be generated in a singular response by the LLM. 
 temperature = "0" # Recommend 0. What sampling temperature to use, between 0 and 2. Higher values will make the output more random.
+default_prompt = """You are an AI assistant that extracts data from documents. Extract data from the following document and return it in JSON format according to the JSON schema provided. If a value is not stated in the document, provide null."""
 
 def format_doi_filename(doi: str) -> str:
     """Convert DOI to valid filename"""
@@ -81,12 +82,17 @@ def read_json_string(json_version: str) -> str:
         return f.read()
 
 def read_prompt(prompt_version: str) -> str:
-    """Read prompt from file, skipping the first line that contains 'Prompt X: [description]'"""
-    filepath = f'batches/prompts/prompt_{prompt_version}.txt'
-    with open(filepath, 'r', encoding='utf-8') as f:
-        # Skip first line and read the rest
-        next(f)  # skip first line
-        return f.read().strip()
+    """Read prompt from file, skipping the first line that contains 'Prompt X: [description]. Fallback to default prompt.'"""
+    
+    try:
+        filepath = f'batches/prompts/prompt_{prompt_version}.txt'
+        with open(filepath, 'r', encoding='utf-8') as f:
+            # Skip first line and read the rest
+            next(f)  # skip first line
+            return f.read().strip()
+    except (FileNotFoundError, OSError, ValueError) as e:
+        print(f"Warning: Could not read prompt file for version {prompt_version}. Using default prompt. Error: {e}")
+        return default_prompt
 
 def escape_quotes(s: str) -> str:
     """Escape quotes in string for JSON compatibility"""
