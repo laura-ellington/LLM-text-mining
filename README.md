@@ -8,6 +8,18 @@ Automated extraction of data from HTML/XML files using LLMs, demonstrated on por
 
 ## Installation
 
+Run the following in terminal (tested in Git Bash on Windows only):
+1. git clone https://github.com/laura-ellington/LLM-text-mining.git
+2. cd LLM-text-mining
+3. conda env create --file environment.yml
+4. conda activate LLM_text_mining
+5. git clone https://github.com/CederGroupHub/LimeSoup.git 
+6. in LimeSoup/setup.py, change line 18 to 'lxml==6.0.1’
+7. cd LimeSoup
+8. pip install .
+
+Now you're ready to use the workflow!
+
 ## Workflow
 0. make sure your articles are available in the folder 'papers/html', in either html or xml format as .html or .txt. For traceability, suggest you name them by DOI with hyphens to replace '/', e.g.: 12.345/abc678 becomes 12.345-abc678.txt.
 0. save a straighforward prompt in batches/prompts in the format prompt_3.txt, starting on line 2
