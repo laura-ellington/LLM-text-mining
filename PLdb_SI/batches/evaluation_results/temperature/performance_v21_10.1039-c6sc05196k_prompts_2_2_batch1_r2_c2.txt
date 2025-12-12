@@ -1,0 +1,22 @@
+
+Evaluation Results - 2025-02-10 17:15:38
+Prediction file: batches/responses/response_v21_10.1039-c6sc05196k_prompts_2_2_batch1_r2_c2.json
+Ground truth file: batches/truths/truth_v21_paper_1_multi_unit.json
+Description: testing temperature effect batch1: 0.1, n=5
+--------------------------------------------------
+Prompt Content:
+Prompt 2: Reduce hallucinations
+You are an AI assistant that extracts porous liquids and their associated data from documents. Extract the identity of every porous liquid mentioned in this paper, and their associated data. If a value is not stated in the paper, provide null.
+--------------------------------------------------
+Classification Metrics:
+True Positives: 59
+False Positives: 15
+True Negatives: 40
+False Negatives: 17
+
+Performance Metrics:
+Precision: 0.80
+Recall: 0.78
+F1 Score: 0.79
+Accuracy: 0.45
+--------------------------------------------------

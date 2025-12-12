@@ -1,0 +1,521 @@
+{
+  "name": "Porous Liquid Data Schema",
+  "description": "This schema defines the structure of the extracted data on porous liquids and their porous components.",
+  "strict":true,
+  "schema": {
+    "type": "object",
+    "required": ["porous_component", "porous_liquid"],
+    "additionalProperties":false,
+    "properties": {
+      "porous_component": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["porous_component_id", "name", "type", "topology", "pore_diameter", "window_diameter", "particle_size", "solubility"],
+          "description":"",
+          "additionalProperties":false,
+          "properties": {
+            "porous_component_id": {"type": "integer"},
+            "name": {"type": ["string", "null"]},
+            "type": {
+              "type": ["string", "null"],
+              "enum": ["porous organic cage (POC)", "metal-organic cage (MOC)", "metal-organic framework (MOF)", "covalent organic framework (COF)", "zeolite", "cyclodextrin", "other", null]
+            },
+            "topology": {
+              "type": ["string", "null"],
+              "description": "[number of node units + number of linker units]"},
+            "pore_diameter": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["value", "unit"],
+                "additionalProperties": false,
+                "properties": {
+                  "value": {"type": ["number", "null"]},
+                  "unit": {
+                    "type": ["string", "null"],
+                    "enum": ["nm", "Å", "µm", "mm", "cm", "m", "inches", "other", null]
+                  }
+                }
+              }
+            },
+            "window_diameter": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["value", "unit"],
+                "additionalProperties": false,
+                "properties": {
+                  "value": {"type": ["number", "null"]},
+                  "unit": {
+                    "type": ["string", "null"],
+                    "enum": ["nm", "Å", "µm", "mm", "cm", "m", "inches", "other", null]
+                  }
+                }
+              }
+            },
+            "particle_size": {
+              "type": "object",
+              "required": ["value", "unit"],
+              "additionalProperties": false,
+              "properties": {
+                "value": {"type": ["number", "null"]},
+                "unit": {
+                  "type": ["string", "null"],
+                  "enum": ["nm", "Å", "µm", "mm", "cm", "m", "inches", "other", null]
+                }
+              }
+            },
+            "solubility": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["solvent", "value", "unit", "temperature"],
+                "description":"Solubility of the porous component in a solvent. If not applicable, return null.",
+                "additionalProperties":false,
+                "properties": {
+                  "solvent": {"type": ["string", "null"]},
+                  "value": {"type": ["number", "null"]},
+                  "unit": {
+                    "type": ["string", "null"],
+                    "enum": [
+                      "mol/L",
+                      "mmol/L",
+                      "μM",
+                      "nM",
+                      "mol/kg",
+                      "wt%",
+                      "vol%",
+                      "% w/v",
+                      "mol/mol",
+                      "ppm",
+                      "ppb",
+                      "mg/L",
+                      "μg/L",
+                      "g/L",
+                      "g/cm³",
+                      "mg/g",
+                      "mg/mL",
+                      "g/mL",
+                      "mL/g",
+                      "mL/L",
+                      "mol/m³",
+                      "mol/cm³",
+                      "mol/100mL",
+                      "g/100mL",
+                      "mg/mL",
+                      "g/mol",
+                      "cm³/g",
+                      "cc/g",
+                      "cm³/mL",
+                      "cm³/mol",
+                      "g/cm²",
+                      "mmol/mL",
+                      "mol/L·K",
+                      "mM",
+                      "other",
+                      null
+                    ]
+                  },
+                  "temperature": {
+                    "type": "object",
+                    "required": ["value", "unit"],
+                    "description":"Temperature at which the solubility measurement was performed. If a range, return the average value. Report room temperature as 298 K.",
+                    "additionalProperties":false,
+                    "properties": {
+                      "value": {"type": ["number", "null"]},
+                      "unit": {
+                        "type": ["string", "null"],
+                        "enum": ["K", "°C", "°F", "°Ra", "other", null]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "porous_liquid": {
+        "type": "array",
+        "items": {
+          "type": "object", 
+          "required": [
+            "pl_id", 
+            "pl_type", 
+            "porous_component_id", 
+            "solvent",
+            "gas_uptake_capacity",
+            "density",
+            "thermal_properties",
+            "stability",
+            "viscosity",
+            "gas_retention_time"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "pl_id": {"type": "integer"},
+            "pl_type": {
+              "type": ["integer", "null"],
+              "enum": [1, 2, 3, 4]
+            },
+            "porous_component_id": {"type": ["integer","null"]},
+            "solvent": {"type": ["string", "null"]},
+            "gas_uptake_capacity": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["value", "unit", "gas","temperature", "pressure", "pl_concentration"],
+                "additionalProperties":false, 
+                "properties": {
+                  "value": {"type": ["number", "null"]},
+                  "unit": {
+                    "type": ["string", "null"],
+                    "enum": [
+                      "mmol/g",
+                      "mmol/g STP",
+                      "mmol/g NTP",
+                      "mol/kg",
+                      "μmol/g",
+                      "cc/g",
+                      "cm³/g",
+                      "cm3 g−1",
+                      "cm³/g STP",
+                      "cm³/g NTP",
+                      "mL/g",
+                      "mL/g STP",
+                      "L/kg",
+                      "L(STP)/kg",
+                      "cm³/mol",
+                      "cm³/mol STP",
+                      "cm³/mol NTP",
+                      "mL/mol",
+                      "L/mol",
+                      "L(STP)/mol",
+                      "wt%",
+                      "mg/g",
+                      "vol%",
+                      "% w/v",
+                      "mL/dL",
+                      "cm³/cm³",
+                      "cm³/cm³ STP",
+                      "mL/cm³",
+                      "mol/L",
+                      "mmol/L",
+                      "μmol/L",
+                      "mM",
+                      "mol/m³",
+                      "mg/mL",
+                      "mg/L",
+                      "g/mmol",
+                      "mol/mol",
+                      "mmol/m²",
+                      "μmol/m²",
+                      "bar·cm³/g",
+                      "fold increase", 
+                      "other", 
+                      null
+                    ]
+                  },
+                  "gas": {"type": "string"},
+                  "temperature": {
+                    "type": "object",
+                    "required": ["value", "unit"],
+                    "description":"Temperature at which the gas uptake measurement was performed. If a range, return the average value. Report room temperature as 298 K.",
+                    "additionalProperties":false,
+                    "properties": {
+                      "value": {"type": ["number", "null"]},
+                      "unit": {
+                        "type": ["string", "null"],
+                        "enum": ["K", "°C", "°F", "°Ra", "other", null]
+                      }
+                    }
+                  },
+                  "pressure": {
+                    "type": "object",
+                    "required": ["value", "unit"],
+                    "description":"Pressure at which the gas uptake measurement was performed. If a range, return the average value.",
+                    "additionalProperties":false, 
+                    "properties": {
+                      "value": {"type": ["number", "null"]},
+                      "unit": {
+                        "type": ["string", "null"],
+                        "enum": ["Pa", "kPa", "MPa", "atm", "bar", "mbar", "mmHg", "torr", "psi", "inHg", "cmHg", "other", null]
+                      }
+                    }
+                  },
+                  "pl_concentration": {
+                    "type": "object",
+                    "required": ["value", "unit"],
+                    "description":"For type 2 and 3 porous liquids, the concentration of the porous component in the solvent. If not found, return null. For neat porous liquids i.e. type 1 and 4 porous liquids, return null.",
+                    "additionalProperties":false, 
+                    "properties": {
+                      "value": {"type": ["number", "null"]},
+                      "unit": {
+                        "type": ["string", "null"],
+                        "enum": ["wt%", "vol%", "mg/mL", "mol/L", "mmol/L", "mg/L", "μg/L", "g/L", "M", "mM", "μM", "nM", "mol/kg", "mol/mol", "% w/v", "mol/m³", "other", null]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "density": {
+              "type": "object",
+              "required": ["value", "unit", "temperature", "pressure", "pl_concentration"],
+              "additionalProperties":false,
+              "properties": {
+                "value": {"type": ["number", "null"]},
+                "unit": {
+                  "type": ["string", "null"],
+                  "enum": ["g/mL", "g/L", "kg/L", "kg/m³", "g/cm³", "mg/mL", "other", null]
+                },
+                "temperature": {
+                  "type": "object",
+                  "required": ["value", "unit"],
+                  "description":"Temperature at which the density measurement was performed. If a range, return the average value. Report room temperature as 298 K.",
+                  "additionalProperties":false,
+                  "properties": {
+                    "value": {"type": ["number", "null"]},
+                    "unit": {
+                      "type": ["string", "null"],
+                      "enum": ["K", "°C", "°F", "°Ra", "other", null]
+                    }
+                  }
+                },
+                "pressure": {
+                  "type": "object",
+                  "required": ["value", "unit"],
+                  "description":"Pressure at which the density measurement was performed. If a range, return the average value.",
+                  "additionalProperties":false,
+                  "properties": {
+                    "value": {"type": ["number", "null"]},
+                    "unit": {
+                      "type": ["string", "null"],
+                      "enum": ["Pa", "kPa", "MPa", "atm", "bar", "mbar", "mmHg", "torr", "psi", "inHg", "cmHg", "other", null]
+                    }
+                  }
+                },
+                "pl_concentration": {
+                  "type": "object",
+                  "required": ["value", "unit"],
+                  "description":"For type 2 and 3 porous liquids, the concentration of the porous component in the solvent. If not found, return null. For neat porous liquids i.e. type 1 and 4 porous liquids, return null.",
+                  "additionalProperties":false, 
+                  "properties": {
+                    "value": {"type": ["number", "null"]},
+                    "unit": {
+                      "type": ["string", "null"],
+                      "enum": ["wt%", "vol%", "mg/mL", "mol/L", "mmol/L", "mg/L", "μg/L", "g/L", "M", "mM", "μM", "nM", "mol/kg", "mol/mol", "% w/v", "mol/m³", "other", null]
+                    }
+                  }
+                }
+              }
+            },
+            "thermal_properties": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["property_type", "value", "unit", "pressure", "pl_concentration"],
+                "additionalProperties":false,
+                "properties": {
+                  "property_type": {
+                    "type": "string",
+                    "enum": ["melting_point", "boiling_point", "glass_transition", "decomposition"]
+                  },
+                  "value": {"type": ["number", "null"]},
+                  "unit": {
+                    "type": ["string", "null"],
+                    "enum": ["K", "°C", "°F", "°Ra", "other", null]
+                  },
+                  "pressure": {
+                    "type": "object",
+                    "required": ["value", "unit"],
+                    "description":"Pressure at which the thermal measurement was performed. If a range, return the average value.",
+                    "additionalProperties":false,
+                    "properties": {
+                      "value": {"type": ["number", "null"]},
+                      "unit": {
+                        "type": ["string", "null"],
+                        "enum": ["Pa", "kPa", "MPa", "atm", "bar", "mbar", "mmHg", "torr", "psi", "inHg", "cmHg", "other", null]
+                      }
+                    }
+                  },
+                  "pl_concentration": {
+                    "type": "object",
+                    "required": ["value", "unit"],
+                    "description":"For type 2 and 3 porous liquids, the concentration of the porous component in the solvent. If not found, return null. For neat porous liquids i.e. type 1 and 4 porous liquids, return null.",
+                    "additionalProperties":false, 
+                    "properties": {
+                      "value": {"type": ["number", "null"]},
+                      "unit": {
+                        "type": ["string", "null"],
+                        "enum": ["wt%", "vol%", "mg/mL", "mol/L", "mmol/L", "mg/L", "μg/L", "g/L", "M", "mM", "μM", "nM", "mol/kg", "mol/mol", "% w/v", "mol/m³", "other", null]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stability": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["property_type", "stable_time", "zeta_potential", "method", "pl_concentration"],
+                "additionalProperties": false,
+                "properties": {
+                  "property_type": {
+                    "type": ["string", "null"],
+                    "enum": ["aggregation", "dispersion", "chemical", "colloidal"]
+                  },
+                  "stable_time": {
+                    "type": "object",
+                    "required": ["value", "unit"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "value": {"type": ["number", "null"]},
+                      "unit": {
+                        "type": ["string", "null"],
+                        "enum": ["milliseconds", "seconds", "minutes", "hours", "days", "weeks", "months", "years", "other", null]
+                      }
+                    }
+                  },
+                  "zeta_potential": {
+                    "type": ["object", "null"],
+                    "description": "Zeta potential measurement.",
+                    "required": ["value", "unit"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "value": {"type": ["number", "null"] },
+                      "unit": {
+                        "type": ["string", "null"],
+                        "enum": ["mV", "V", "μV", "other", null]
+                      }
+                    }
+                  },
+                  "method": {
+                    "description":"A brief description of the method and conditions used to determine the stable time of the porous liquid.",
+                    "type": ["string", "null"]
+                  },
+                  "pl_concentration": {
+                    "type": "object",
+                    "required": ["value", "unit"],
+                    "description":"For type 2 and 3 porous liquids, the concentration of the porous component in the solvent. If not found, return null. For neat porous liquids i.e. type 1 and 4 porous liquids, return null.",
+                    "additionalProperties":false, 
+                    "properties": {
+                      "value": {"type": ["number", "null"]},
+                      "unit": {
+                        "type": ["string", "null"],
+                        "enum": ["wt%", "vol%", "mg/mL", "mol/L", "mmol/L", "mg/L", "μg/L", "g/L", "M", "mM", "μM", "nM", "mol/kg", "mol/mol", "% w/v", "mol/m³", "other", null]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "viscosity": {
+              "type": "object",
+              "required": ["value", "unit", "temperature", "method", "pl_concentration"],
+              "additionalProperties": false,
+              "properties": {
+                "value": {"type": ["number", "null"]},
+                "unit": {
+                  "type": ["string", "null"],
+                  "enum": ["cP", "P", "Pa·s", "mPa·s", "N·s/m²", "kg/(m·s)", "P", "other", null]
+                },
+                "temperature": {
+                  "type": "object",
+                  "required": ["value", "unit"],
+                  "description":"Temperature at which the viscosity measurement was performed. If a range, return the average value. Report room temperature as 298 K.",
+                  "additionalProperties":false,
+                  "properties": {
+                    "value": {"type": ["number", "null"]},
+                    "unit": {
+                      "type": ["string", "null"],
+                      "enum": ["K", "°C", "°F", "°Ra", "other", null]
+                    }
+                  }
+                },
+                "method": {
+                  "description":"A brief description of the method and conditions used to determine the viscosity of the porous liquid.",
+                  "type": ["string", "null"]
+                },
+                "pl_concentration": {
+                  "type": "object",
+                  "required": ["value", "unit"],
+                  "description":"For type 2 and 3 porous liquids, the concentration of the porous component in the solvent. If not found, return null. For neat porous liquids i.e. type 1 and 4 porous liquids, return null.",
+                  "additionalProperties":false, 
+                  "properties": {
+                    "value": {"type": ["number", "null"]},
+                    "unit": {
+                      "type": ["string", "null"],
+                      "enum": ["wt%", "vol%", "mg/mL", "mol/L", "mmol/L", "mg/L", "μg/L", "g/L", "M", "mM", "μM", "nM", "mol/kg", "mol/mol", "% w/v", "mol/m³", "other", null]
+                    }
+                  }
+                }
+              }
+            },
+            "gas_retention_time": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["value", "unit", "gas", "method", "temperature", "pressure", "pl_concentration"],
+                "additionalProperties": false,
+                "properties": {
+                  "value": {"type": ["number", "null"]},
+                  "unit": {
+                    "type": ["string", "null"],
+                    "enum": ["milliseconds", "seconds", "minutes", "hours", "days", "weeks", "months", "years", "other", null]
+                  },
+                  "gas": {"type": "string"},
+                  "method": {
+                    "description":"A brief description of the method and conditions used to determine the gas retention time of the porous liquid.",
+                    "type": ["string", "null"]
+                  },
+                  "temperature": {
+                    "type": "object",
+                    "required": ["value", "unit"],
+                    "description":"Temperature at which the gas retention measurement was performed. If a range, return the average value. Report room temperature as 298 K.",
+                    "additionalProperties":false,
+                    "properties": {
+                      "value": {"type": ["number", "null"]},
+                      "unit": {
+                        "type": ["string", "null"],
+                        "enum": ["K", "°C", "°F", "°Ra", "other", null]
+                      }
+                    }
+                  },
+                  "pressure": {
+                    "type": "object",
+                    "required": ["value", "unit"],
+                    "description":"Pressure at which the gas retention was performed. If a range, return the average value.",
+                    "additionalProperties":false,
+                    "properties": {
+                      "value": {"type": ["number", "null"]},
+                      "unit": {
+                        "type": ["string", "null"],
+                        "enum": ["Pa", "kPa", "MPa", "atm", "bar", "mbar", "mmHg", "torr", "psi", "inHg", "cmHg", "other", null]
+                      }
+                    }
+                  },
+                  "pl_concentration": {
+                    "type": "object",
+                    "required": ["value", "unit"],
+                    "description":"For type 2 and 3 porous liquids, the concentration of the porous component in the solvent. If not found, return null. For neat porous liquids i.e. type 1 and 4 porous liquids, return null.",
+                    "additionalProperties":false, 
+                    "properties": {
+                      "value": {"type": ["number", "null"]},
+                      "unit": {
+                        "type": ["string", "null"],
+                        "enum": ["wt%", "vol%", "mg/mL", "mol/L", "mmol/L", "mg/L", "μg/L", "g/L", "M", "mM", "μM", "nM", "mol/kg", "mol/mol", "% w/v", "mol/m³", "other", null]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

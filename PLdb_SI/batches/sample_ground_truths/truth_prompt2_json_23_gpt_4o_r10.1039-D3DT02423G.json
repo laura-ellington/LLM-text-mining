@@ -1,0 +1,239 @@
+{
+  "content": {
+    "porous_component": [
+      {
+        "porous_component_id": 1,
+        "name": "ZIF-8/90",
+        "type": "metal-organicframework(MOF)",
+        "topology": null,
+        "internal_pore_diameter": [
+          {
+            "value": null,
+            "unit": null
+          }
+        ],
+        "window_diameter": [
+          {
+            "value": null,
+            "unit": null
+          }
+        ],
+        "particle_size": {
+          "value": null,
+          "unit": null
+        },
+        "solubility": [
+          {
+            "solvent": "methanol",
+            "value": null,
+            "unit": null,
+            "temperature": {
+              "value": 298,
+              "unit": "K"
+            }
+          }
+        ]
+      }
+    ],
+    "porous_liquid": [
+      {
+        "pl_id": 1,
+        "pl_type": 1,
+        "porous_component_id": 1,
+        "solvent": null,
+        "gas_uptake_capacity": [
+          {
+            "value": 0.269,
+            "unit": "mmol g\u22121",
+            "gas": "CO2",
+            "temperature": {
+              "value": 298,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 1,
+              "unit": "bar"
+            },
+            "pl_concentration": {
+              "value": 10,
+              "unit": "wt%"
+            }
+          },
+          {
+            "value": 0.003,
+            "unit": "mmol g\u22121",
+            "gas": "N2",
+            "temperature": {
+              "value": 298,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 1,
+              "unit": "bar"
+            },
+            "pl_concentration": {
+              "value": 10,
+              "unit": "wt%"
+            }
+          },
+          {
+            "value": 0.013,
+            "unit": "mmol g\u22121",
+            "gas": "CH4",
+            "temperature": {
+              "value": 298,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 1,
+              "unit": "bar"
+            },
+            "pl_concentration": {
+              "value": 10,
+              "unit": "wt%"
+            }
+          }
+        ],
+        "density": {
+          "value": null,
+          "unit": null,
+          "temperature": {
+            "value": null,
+            "unit": null
+          },
+          "pressure": {
+            "value": null,
+            "unit": null
+          },
+          "pl_concentration": {
+            "value": null,
+            "unit": null
+          }
+        },
+        "thermal_properties": [
+          {
+            "property_type": "glass_transition",
+            "value": -70.2,
+            "unit": "\u00b0C",
+            "pressure": {
+              "value": null,
+              "unit": null
+            },
+            "pl_concentration": {
+              "value": 10,
+              "unit": "wt%"
+            }
+          },
+          {
+            "property_type": "melting_point",
+            "value": 2.4,
+            "unit": "\u00b0C",
+            "pressure": {
+              "value": null,
+              "unit": null
+            },
+            "pl_concentration": {
+              "value": 10,
+              "unit": "wt%"
+            }
+          },
+          {
+            "property_type": null,
+            "value": -28.2,
+            "unit": "\u00b0C",
+            "pressure": {
+              "value": null,
+              "unit": null
+            },
+            "pl_concentration": {
+              "value": 10,
+              "unit": "wt%"
+            }
+          }
+        ],
+        "stability": [
+          {
+            "property_type": "chemical",
+            "stable_time": {
+              "value": 18,
+              "unit": "months"
+            },
+            "zeta_potential": null,
+            "method": "PXRD pattern comparison with calculated PXRD pattern of pure ZIF-8/90",
+            "pl_concentration": {
+              "value": null,
+              "unit": null
+            }
+          }
+        ],
+        "viscosity": {
+          "value": 574,
+          "unit": "mPa s",
+          "temperature": {
+            "value": 298,
+            "unit": "K"
+          },
+          "method": null,
+          "pl_concentration": {
+            "value": 10,
+            "unit": "wt%"
+          }
+        },
+        "gas_retention_time": []
+      }
+    ]
+  },
+  "reference": {
+    "paperId": "39b18663493ab3d56f05e7aec330fc072fc967cf",
+    "title": "One-step synthesis of a ZIF-8/90-based type I porous liquid.",
+    "year": 2023,
+    "doi": "10.1039/D3DT02423G",
+    "journal": {
+      "name": "Dalton transactions",
+      "pages": "",
+      "volume": null
+    },
+    "authors": [
+      {
+        "name": "Jingqiu Hu",
+        "authorId": "2263967392"
+      },
+      {
+        "name": "Zhaofang Liu",
+        "authorId": "2264965272"
+      },
+      {
+        "name": "Shuangyin Tang",
+        "authorId": "2263865520"
+      },
+      {
+        "name": "Meng Yao",
+        "authorId": "2263880581"
+      },
+      {
+        "name": "Dezhen Zhang",
+        "authorId": "2264225912"
+      },
+      {
+        "name": "M. Cui",
+        "authorId": "83670513"
+      },
+      {
+        "name": "Dong Yang",
+        "authorId": "2264736095"
+      },
+      {
+        "name": "Jihai Tang",
+        "authorId": "4279266"
+      },
+      {
+        "name": "X. Qiao",
+        "authorId": "50769467"
+      },
+      {
+        "name": "Zhuxiu Zhang",
+        "authorId": "9888248"
+      }
+    ]
+  }
+}

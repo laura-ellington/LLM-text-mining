@@ -1,0 +1,93 @@
+
+Evaluation Results - 2025-02-10 17:14:57
+Prediction file: batches/responses/response_v21_10.1039-c6sc05196k_prompts_2_2_batch1_r2_c0.json
+Ground truth file: batches/truths/truth_v21_paper_1_multi_unit.json
+Description: testing temperature effect batch1: 0.1, n=5
+--------------------------------------------------
+Prompt Content:
+Prompt 2: Reduce hallucinations
+You are an AI assistant that extracts porous liquids and their associated data from documents. Extract the identity of every porous liquid mentioned in this paper, and their associated data. If a value is not stated in the paper, provide null.
+--------------------------------------------------
+Mean Metrics:
+Overall Averages:
+True_Positives     64.40000
+False_Positives    14.40000
+True_Negatives     39.20000
+False_Negatives    11.00000
+Precision           0.81558
+Recall              0.85504
+F1                  0.83338
+Accuracy            0.50040
+dtype: float64
+
+Standard Deviations:
+True_Positives     7.402702
+False_Positives    0.894427
+True_Negatives     1.095445
+False_Negatives    8.215838
+Precision          0.025365
+Recall             0.107819
+F1                 0.063964
+Accuracy           0.068524
+dtype: float64
+--------------------------------------------------
+C0 Classification Metrics:
+True Positives: 73
+False Positives: 13
+True Negatives: 38
+False Negatives: 2
+
+Performance Metrics:
+Precision: 0.85
+Recall: 0.97
+F1 Score: 0.91
+Accuracy: 0.58
+--------------------------------------------------
+C1 Classification Metrics:
+True Positives: 59
+False Positives: 15
+True Negatives: 40
+False Negatives: 17
+
+Performance Metrics:
+Precision: 0.80
+Recall: 0.78
+F1 Score: 0.79
+Accuracy: 0.45
+--------------------------------------------------
+C2 Classification Metrics:
+True Positives: 59
+False Positives: 15
+True Negatives: 40
+False Negatives: 17
+
+Performance Metrics:
+Precision: 0.80
+Recall: 0.78
+F1 Score: 0.79
+Accuracy: 0.45
+--------------------------------------------------
+C3 Classification Metrics:
+True Positives: 72
+False Positives: 14
+True Negatives: 38
+False Negatives: 2
+
+Performance Metrics:
+Precision: 0.84
+Recall: 0.97
+F1 Score: 0.90
+Accuracy: 0.57
+--------------------------------------------------
+C4 Classification Metrics:
+True Positives: 59
+False Positives: 15
+True Negatives: 40
+False Negatives: 17
+
+Performance Metrics:
+Precision: 0.80
+Recall: 0.78
+F1 Score: 0.79
+Accuracy: 0.45
+--------------------------------------------------
