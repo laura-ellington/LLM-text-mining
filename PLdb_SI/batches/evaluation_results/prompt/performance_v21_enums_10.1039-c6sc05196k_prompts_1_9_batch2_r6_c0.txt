@@ -1,0 +1,207 @@
+
+Evaluation Results - 2025-02-13 15:58:18
+Prediction file: batches/responses/prompts/response_v21_enums_10.1039-c6sc05196k_prompts_1_9_batch2_r6_c0.json
+Ground truth file: batches/truths/truth_v21_paper_1_multi_unit_v4.json
+Description: testing prompts 1-9 with temp=0, n=1
+--------------------------------------------------
+Prompt Content:
+Prompt 6: Specific instructions
+You are an AI assistant that extracts porous liquids and their associated data from documents. Extract the identity of every porous liquid mentioned in this paper, and their associated data. If a value is not stated in the paper or you are unsure, provide null. If multiple concentrations are measured for the same porous liquid, use separate entries to represent them.
+--------------------------------------------------
+Classification Metrics:
+True Positives: 79
+False Positives: 10
+True Negatives: 44
+False Negatives: 15
+
+Performance Metrics:
+Precision: 0.89
+Recall: 0.84
+F1 Score: 0.86
+Accuracy: 0.53
+--------------------------------------------------
+
+Detailed Results:
+
+True Positives:
+  porous_liquid_0_gas_uptake_0_pl_concentration_unit
+  porous_component_2_solubility_2_value
+  porous_liquid_0_gas_retention_1_retention_time_value
+  porous_liquid_0_solvent
+  porous_liquid_0_gas_uptake_2_capacity_value
+  porous_component_1_building_blocks_0
+  porous_component_0_building_blocks_0
+  porous_liquid_0_gas_uptake_3_pl_concentration_unit
+  porous_liquid_0_gas_retention_1_method
+  porous_liquid_0_gas_retention_0_method
+  porous_liquid_0_gas_uptake_1_pl_concentration_value
+  porous_component_0_solubility_0_solvent
+  porous_component_0_cage_topology
+  porous_component_0_cage_MOF_zeolite
+  porous_liquid_0_viscosity_temperature
+  porous_liquid_0_stability_0_stable_time_value
+  porous_liquid_0_gas_uptake_3_gas
+  porous_liquid_0_gas_uptake_2_pl_concentration_value
+  porous_liquid_0_gas_uptake_4_capacity_value
+  porous_component_2_building_blocks_2
+  porous_liquid_0_gas_uptake_1_capacity_unit
+  porous_liquid_0_gas_uptake_0_pl_concentration_value
+  porous_liquid_0_gas_uptake_4_pl_concentration_value
+  porous_component_2_solubility_0_solvent
+  porous_component_2_name
+  porous_liquid_0_gas_uptake_3_capacity_value
+  porous_liquid_0_pl_type
+  porous_component_2_cage_MOF_zeolite
+  porous_liquid_0_gas_retention_0_retention_time_value
+  porous_liquid_0_viscosity_unit
+  porous_component_0_solubility_0_unit
+  porous_liquid_0_gas_uptake_1_pressure_value
+  porous_liquid_0_gas_retention_1_retention_time_unit
+  porous_component_1_building_blocks_1
+  porous_liquid_0_gas_uptake_3_pl_concentration_value
+  porous_liquid_0_gas_retention_0_gas
+  porous_liquid_0_gas_uptake_1_pressure_unit
+  porous_component_1_solubility_0_value
+  porous_component_2_solubility_1_value
+  porous_liquid_0_density_pl_concentration_unit
+  porous_liquid_0_stability_0_stable_time_unit
+  porous_liquid_0_gas_uptake_1_gas
+  porous_liquid_0_gas_retention_1_gas
+  porous_liquid_0_gas_uptake_1_pl_concentration_unit
+  porous_component_1_solubility_0_solvent
+  porous_liquid_0_gas_uptake_2_gas
+  porous_liquid_0_density_pl_concentration_value
+  porous_liquid_0_gas_uptake_3_capacity_unit
+  porous_component_2_parent_cages_0
+  porous_component_1_solubility_0_unit
+  porous_component_2_building_blocks_0
+  porous_component_1_cage_topology
+  porous_liquid_0_gas_uptake_4_pl_concentration_unit
+  porous_component_2_solubility_1_solvent
+  porous_liquid_0_porous_component_id
+  porous_liquid_0_gas_uptake_0_capacity_unit
+  porous_component_2_cage_topology
+  porous_component_2_solubility_1_unit
+  porous_component_0_solubility_0_value
+  porous_liquid_0_gas_uptake_4_gas
+  porous_component_2_parent_cages_1
+  porous_liquid_0_viscosity_pl_concentration_value
+  porous_liquid_0_stability_0_property_type
+  porous_liquid_0_gas_uptake_1_capacity_value
+  porous_component_1_cage_MOF_zeolite
+  porous_component_0_name
+  porous_liquid_0_stability_0_method
+  porous_liquid_0_gas_uptake_4_capacity_unit
+  porous_component_2_solubility_2_solvent
+  porous_liquid_0_gas_retention_0_retention_time_unit
+  porous_liquid_0_viscosity_pl_concentration_unit
+  porous_liquid_0_gas_uptake_0_capacity_value
+  porous_component_1_name
+  porous_liquid_0_viscosity_value
+  porous_liquid_0_gas_uptake_2_capacity_unit
+  porous_component_2_building_blocks_1
+  porous_liquid_0_gas_uptake_2_pl_concentration_unit
+  porous_component_0_solubility_0_temperature
+  porous_component_2_solubility_2_unit
+
+False Positives:
+  porous_component_0_building_blocks_1
+  porous_liquid_0_gas_uptake_0_pressure_value
+  porous_liquid_0_gas_retention_0_pl_concentration_value
+  porous_liquid_0_gas_retention_1_pl_concentration_unit
+  porous_liquid_0_stability_0_pl_concentration_value
+  porous_liquid_0_stability_0_pl_concentration_unit
+  porous_liquid_0_gas_retention_0_pl_concentration_unit
+  porous_liquid_0_gas_retention_1_pl_concentration_value
+  porous_liquid_0_gas_uptake_0_gas
+  porous_liquid_0_gas_uptake_0_pressure_unit
+
+True Negatives:
+  porous_component_1_particle_size_unit
+  porous_liquid_0_density_experimental
+  porous_liquid_0_thermal_properties
+  porous_component_2_pore_diameter_0_unit
+  porous_component_0_particle_size_value
+  porous_component_2_solubility_2_experimental
+  porous_component_0_window_diameter_0_unit
+  porous_liquid_0_gas_uptake_3_pressure_value
+  porous_component_2_solubility_1_temperature
+  porous_liquid_0_density_pressure_value
+  porous_component_0_particle_size_unit
+  porous_component_2_window_diameter_0_unit
+  porous_component_2_particle_size_value
+  porous_component_1_particle_size_value
+  porous_liquid_0_gas_uptake_4_temperature
+  porous_liquid_0_viscosity_method
+  porous_component_2_solubility_0_unit
+  porous_component_2_particle_size_unit
+  porous_component_1_window_diameter_0_unit
+  porous_component_2_pore_diameter_0_value
+  porous_component_2_window_diameter_0_value
+  porous_liquid_0_density_value
+  porous_component_0_pore_diameter_0_value
+  porous_liquid_0_gas_uptake_2_pressure_unit
+  porous_component_2_solubility_0_temperature
+  porous_component_1_solubility_0_temperature
+  porous_liquid_0_density_temperature
+  porous_liquid_0_gas_uptake_4_pressure_unit
+  porous_component_1_parent_cages
+  porous_component_0_pore_diameter_0_unit
+  porous_component_1_pore_diameter_0_unit
+  porous_component_2_solubility_2_temperature
+  porous_liquid_0_gas_uptake_2_pressure_value
+  porous_liquid_0_density_unit
+  porous_liquid_0_density_pressure_unit
+  porous_component_1_pore_diameter_0_value
+  porous_component_2_solubility_0_experimental
+  porous_component_2_solubility_0_value
+  porous_component_0_window_diameter_0_value
+  porous_liquid_0_gas_uptake_4_experimental
+  porous_component_0_parent_cages
+  porous_component_1_window_diameter_0_value
+  porous_liquid_0_gas_uptake_4_pressure_value
+  porous_liquid_0_gas_uptake_3_pressure_unit
+
+False Negatives:
+  porous_component_0_solubility_0_experimental
+  porous_component_2_solubility_1_experimental
+  porous_component_1_solubility_0_experimental
+  porous_liquid_0_gas_uptake_1_experimental
+  porous_liquid_0_gas_uptake_0_temperature
+  porous_liquid_0_gas_uptake_2_temperature
+  porous_liquid_0_gas_uptake_2_experimental
+  porous_liquid_0_gas_uptake_0_experimental
+  porous_liquid_0_gas_uptake_3_temperature
+  porous_liquid_0_gas_retention_1_experimental
+  porous_liquid_0_gas_uptake_1_temperature
+  porous_liquid_0_viscosity_experimental
+  porous_liquid_0_gas_retention_0_experimental
+  porous_liquid_0_stability_0_experimental
+  porous_liquid_0_gas_uptake_3_experimental
+
+Errors:
+  porous_component_0_solubility_0_experimental: predicted=None, truth=True
+  porous_component_2_solubility_1_experimental: predicted=None, truth=True
+  porous_component_1_solubility_0_experimental: predicted=None, truth=True
+  porous_liquid_0_gas_uptake_1_experimental: predicted=None, truth=True
+  porous_component_0_building_blocks_1: predicted=1,2-diamino-2-methylpropane, truth=(R,R)-1,2-cyclohexanediamine
+  porous_liquid_0_gas_uptake_0_temperature: predicted=null, truth=296K (NoneK)
+  porous_liquid_0_gas_uptake_2_temperature: predicted=null, truth=296K (NoneK)
+  porous_liquid_0_gas_uptake_2_experimental: predicted=None, truth=True
+  porous_liquid_0_gas_uptake_0_pressure_value: predicted=1, truth=None
+  porous_liquid_0_gas_uptake_0_experimental: predicted=None, truth=True
+  porous_liquid_0_gas_retention_0_pl_concentration_value: predicted=20, truth=None
+  porous_liquid_0_gas_retention_1_pl_concentration_unit: predicted=%w/v, truth=None
+  porous_liquid_0_stability_0_pl_concentration_value: predicted=20, truth=None
+  porous_liquid_0_stability_0_pl_concentration_unit: predicted=%w/v, truth=None
+  porous_liquid_0_gas_uptake_3_temperature: predicted=null, truth=296K (NoneK)
+  porous_liquid_0_gas_retention_1_experimental: predicted=None, truth=True
+  porous_liquid_0_gas_uptake_1_temperature: predicted=null, truth=296K (NoneK)
+  porous_liquid_0_gas_retention_0_pl_concentration_unit: predicted=%w/v, truth=None
+  porous_liquid_0_viscosity_experimental: predicted=None, truth=True
+  porous_liquid_0_gas_retention_0_experimental: predicted=None, truth=True
+  porous_liquid_0_gas_retention_1_pl_concentration_value: predicted=20, truth=None
+  porous_liquid_0_gas_uptake_0_gas: predicted=CH4, truth=CO2
+  porous_liquid_0_gas_uptake_0_pressure_unit: predicted=bar, truth=None
+  porous_liquid_0_stability_0_experimental: predicted=None, truth=True
+  porous_liquid_0_gas_uptake_3_experimental: predicted=None, truth=True

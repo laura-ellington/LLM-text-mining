@@ -1,0 +1,302 @@
+{
+  "content": {
+    "porous_component": [
+      {
+        "porous_component_id": 1,
+        "name": "CC3-R",
+        "type": "porousorganiccage(POC)",
+        "topology": null,
+        "internal_pore_diameter": [
+          {
+            "value": null,
+            "unit": null
+          }
+        ],
+        "window_diameter": [
+          {
+            "value": null,
+            "unit": null
+          }
+        ],
+        "particle_size": {
+          "value": null,
+          "unit": null
+        },
+        "solubility": [
+          {
+            "solvent": "chloroform",
+            "value": 0.2,
+            "unit": "wt%",
+            "temperature": {
+              "value": 298,
+              "unit": "K"
+            }
+          }
+        ]
+      },
+      {
+        "porous_component_id": 2,
+        "name": "CC13",
+        "type": "porousorganiccage(POC)",
+        "topology": "[4+6]",
+        "internal_pore_diameter": [
+          {
+            "value": null,
+            "unit": null
+          }
+        ],
+        "window_diameter": [
+          {
+            "value": null,
+            "unit": null
+          }
+        ],
+        "particle_size": {
+          "value": null,
+          "unit": null
+        },
+        "solubility": [
+          {
+            "solvent": "chloroform",
+            "value": 10,
+            "unit": "wt%",
+            "temperature": {
+              "value": null,
+              "unit": null
+            }
+          }
+        ]
+      },
+      {
+        "porous_component_id": 3,
+        "name": "33:133-R",
+        "type": "porousorganiccage(POC)",
+        "topology": "[4+6]",
+        "internal_pore_diameter": [
+          {
+            "value": null,
+            "unit": null
+          }
+        ],
+        "window_diameter": [
+          {
+            "value": null,
+            "unit": null
+          }
+        ],
+        "particle_size": {
+          "value": null,
+          "unit": null
+        },
+        "solubility": [
+          {
+            "solvent": "PCP",
+            "value": 234,
+            "unit": "mg/mL",
+            "temperature": {
+              "value": null,
+              "unit": null
+            }
+          }
+        ]
+      }
+    ],
+    "porous_liquid": [
+      {
+        "pl_id": 1,
+        "pl_type": 2,
+        "porous_component_id": 3,
+        "solvent": "PCP",
+        "gas_uptake_capacity": [
+          {
+            "value": 51,
+            "unit": "\u03bcmol/gPL",
+            "gas": "CH4",
+            "temperature": {
+              "value": 298,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 1,
+              "unit": "bar"
+            },
+            "pl_concentration": {
+              "value": 10,
+              "unit": "wt%"
+            }
+          },
+          {
+            "value": 72.8,
+            "unit": "\u03bcmol/g",
+            "gas": "Xe",
+            "temperature": {
+              "value": 298,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": null,
+              "unit": null
+            },
+            "pl_concentration": {
+              "value": 10,
+              "unit": "wt%"
+            }
+          },
+          {
+            "value": 74.3,
+            "unit": "μmol/g",
+            "gas": "SF6",
+            "temperature": {
+              "value": 298,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": null,
+              "unit": null
+            },
+            "pl_concentration": {
+              "value": 20,
+              "unit": "%w/v"
+            }
+          }
+        ],
+        "density": {
+          "value": null,
+          "unit": null,
+          "temperature": {
+            "value": null,
+            "unit": null
+          },
+          "pressure": {
+            "value": null,
+            "unit": null
+          },
+          "pl_concentration": {
+            "value": null,
+            "unit": null
+          }
+        },
+        "thermal_properties": [],
+        "stability": [
+          {
+            "property_type": "chemical",
+            "stable_time": {
+              "value": 30,
+              "unit": "days"
+            },
+            "zeta_potential": null,
+            "method": "HPLC and 1H NMR analysis",
+            "pl_concentration": {
+              "value": null,
+              "unit": null
+            }
+          }
+        ],
+        "viscosity": {
+          "value": 11.7,
+          "unit": "cP",
+          "temperature": {
+            "value": 295,
+            "unit": "K"
+          },
+          "method": null,
+          "pl_concentration": {
+            "value": 10,
+            "unit": "wt%"
+          }
+        },
+        "gas_retention_time": [
+          {
+            "value": 3,
+            "unit": "days",
+            "gas": "CO2",
+            "method": "FTIR",
+            "temperature": {
+              "value": 298,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 1,
+              "unit": "atm"
+            },
+            "pl_concentration": {
+              "value": 10,
+              "unit": "wt%"
+            }
+          },
+          {
+            "value": 7,
+            "unit": "days",
+            "gas": "CH4",
+            "method": "1H NMR",
+            "temperature": {
+              "value": 298,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 1,
+              "unit": "atm"
+            },
+            "pl_concentration": {
+              "value": 10,
+              "unit": "wt%"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "reference": {
+    "paperId": "591bcf559bfb9e730cd1003787c88f883a486556",
+    "title": "Understanding gas capacity, guest selectivity, and diffusion in porous liquids",
+    "year": 2017,
+    "doi": "10.1039/C6SC05196K",
+    "journal": {
+      "name": "Chemical Science",
+      "pages": "2640 - 2651",
+      "volume": "8"
+    },
+    "authors": [
+      {
+        "name": "Rebecca L. Greenaway",
+        "authorId": "8532462"
+      },
+      {
+        "name": "D. Holden",
+        "authorId": "49383828"
+      },
+      {
+        "name": "E. Eden",
+        "authorId": "50266467"
+      },
+      {
+        "name": "A. Stephenson",
+        "authorId": "48784626"
+      },
+      {
+        "name": "C. Yong",
+        "authorId": "3466998"
+      },
+      {
+        "name": "Michael J. Bennison",
+        "authorId": "11002575"
+      },
+      {
+        "name": "T. Hasell",
+        "authorId": "6029712"
+      },
+      {
+        "name": "M. Briggs",
+        "authorId": "34851929"
+      },
+      {
+        "name": "S. James",
+        "authorId": "34582535"
+      },
+      {
+        "name": "A. Cooper",
+        "authorId": "1754626"
+      }
+    ]
+  }
+}

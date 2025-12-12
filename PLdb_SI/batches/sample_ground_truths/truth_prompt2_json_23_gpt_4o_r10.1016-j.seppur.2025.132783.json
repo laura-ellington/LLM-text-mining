@@ -1,0 +1,932 @@
+{
+  "content": {
+    "porous_component": [
+      {
+        "porous_component_id": 1,
+        "name": "iminospherand cages",
+        "type": "porousorganiccage(POC)",
+        "topology": null,
+        "internal_pore_diameter": [
+          {
+            "value": null,
+            "unit": null
+          }
+        ],
+        "window_diameter": [
+          {
+            "value": null,
+            "unit": null
+          }
+        ],
+        "particle_size": {
+          "value": null,
+          "unit": null
+        },
+        "solubility": [
+          {
+            "solvent": null,
+            "value": null,
+            "unit": null,
+            "temperature": {
+              "value": null,
+              "unit": null
+            }
+          }
+        ]
+      },
+      {
+        "porous_component_id": 2,
+        "name": "SiO2 hollow spheres (HS)",
+        "type": "other",
+        "topology": null,
+        "internal_pore_diameter": [
+          {
+            "value": null,
+            "unit": null
+          }
+        ],
+        "window_diameter": [
+          {
+            "value": null,
+            "unit": null
+          }
+        ],
+        "particle_size": {
+          "value": 30,
+          "unit": "nm"
+        },
+        "solubility": [
+          {
+            "solvent": null,
+            "value": null,
+            "unit": null,
+            "temperature": {
+              "value": null,
+              "unit": null
+            }
+          }
+        ]
+      },
+      {
+        "porous_component_id": 3,
+        "name": "UiO-66",
+        "type": "metal-organicframework(MOF)",
+        "topology": null,
+        "internal_pore_diameter": [
+          {
+            "value": null,
+            "unit": null
+          }
+        ],
+        "window_diameter": [
+          {
+            "value": null,
+            "unit": null
+          }
+        ],
+        "particle_size": {
+          "value": null,
+          "unit": null
+        },
+        "solubility": [
+          {
+            "solvent": null,
+            "value": null,
+            "unit": null,
+            "temperature": {
+              "value": null,
+              "unit": null
+            }
+          }
+        ]
+      },
+      {
+        "porous_component_id": 4,
+        "name": "ZIF-8",
+        "type": "metal-organicframework(MOF)",
+        "topology": null,
+        "internal_pore_diameter": [
+          {
+            "value": null,
+            "unit": null
+          }
+        ],
+        "window_diameter": [
+          {
+            "value": 3.4,
+            "unit": "\u00c5"
+          }
+        ],
+        "particle_size": {
+          "value": null,
+          "unit": null
+        },
+        "solubility": [
+          {
+            "solvent": null,
+            "value": null,
+            "unit": null,
+            "temperature": {
+              "value": null,
+              "unit": null
+            }
+          }
+        ]
+      },
+      {
+        "porous_component_id": 5,
+        "name": "MOP-18",
+        "type": "metal-organiccage(MOC)",
+        "topology": null,
+        "internal_pore_diameter": [
+          {
+            "value": null,
+            "unit": null
+          }
+        ],
+        "window_diameter": [
+          {
+            "value": null,
+            "unit": null
+          }
+        ],
+        "particle_size": {
+          "value": null,
+          "unit": null
+        },
+        "solubility": [
+          {
+            "solvent": null,
+            "value": null,
+            "unit": null,
+            "temperature": {
+              "value": null,
+              "unit": null
+            }
+          }
+        ]
+      },
+      {
+        "porous_component_id": 6,
+        "name": "cryptophane-111",
+        "type": "other",
+        "topology": null,
+        "internal_pore_diameter": [
+          {
+            "value": null,
+            "unit": null
+          }
+        ],
+        "window_diameter": [
+          {
+            "value": null,
+            "unit": null
+          }
+        ],
+        "particle_size": {
+          "value": null,
+          "unit": null
+        },
+        "solubility": [
+          {
+            "solvent": null,
+            "value": null,
+            "unit": null,
+            "temperature": {
+              "value": null,
+              "unit": null
+            }
+          }
+        ]
+      },
+      {
+        "porous_component_id": 7,
+        "name": "H-ZSM-5",
+        "type": "zeolite",
+        "topology": null,
+        "internal_pore_diameter": [
+          {
+            "value": null,
+            "unit": null
+          }
+        ],
+        "window_diameter": [
+          {
+            "value": null,
+            "unit": null
+          }
+        ],
+        "particle_size": {
+          "value": null,
+          "unit": null
+        },
+        "solubility": [
+          {
+            "solvent": null,
+            "value": null,
+            "unit": null,
+            "temperature": {
+              "value": null,
+              "unit": null
+            }
+          }
+        ]
+      },
+      {
+        "porous_component_id": 8,
+        "name": "COF-300",
+        "type": "covalentorganicframework(COF)",
+        "topology": null,
+        "internal_pore_diameter": [
+          {
+            "value": null,
+            "unit": null
+          }
+        ],
+        "window_diameter": [
+          {
+            "value": null,
+            "unit": null
+          }
+        ],
+        "particle_size": {
+          "value": null,
+          "unit": null
+        },
+        "solubility": [
+          {
+            "solvent": null,
+            "value": null,
+            "unit": null,
+            "temperature": {
+              "value": null,
+              "unit": null
+            }
+          }
+        ]
+      },
+      {
+        "porous_component_id": 9,
+        "name": "MCM-22",
+        "type": "zeolite",
+        "topology": null,
+        "internal_pore_diameter": [
+          {
+            "value": null,
+            "unit": null
+          }
+        ],
+        "window_diameter": [
+          {
+            "value": null,
+            "unit": null
+          }
+        ],
+        "particle_size": {
+          "value": null,
+          "unit": null
+        },
+        "solubility": [
+          {
+            "solvent": null,
+            "value": null,
+            "unit": null,
+            "temperature": {
+              "value": null,
+              "unit": null
+            }
+          }
+        ]
+      },
+      {
+        "porous_component_id": 10,
+        "name": "\u03b3-cyclodextrin",
+        "type": "cyclodextrin",
+        "topology": null,
+        "internal_pore_diameter": [
+          {
+            "value": 7.9,
+            "unit": "\u00c5"
+          }
+        ],
+        "window_diameter": [
+          {
+            "value": null,
+            "unit": null
+          }
+        ],
+        "particle_size": {
+          "value": null,
+          "unit": null
+        },
+        "solubility": [
+          {
+            "solvent": null,
+            "value": null,
+            "unit": null,
+            "temperature": {
+              "value": null,
+              "unit": null
+            }
+          }
+        ]
+      },
+      {
+        "porous_component_id": 11,
+        "name": "silicalite-1",
+        "type": "zeolite",
+        "topology": null,
+        "internal_pore_diameter": [
+          {
+            "value": null,
+            "unit": null
+          }
+        ],
+        "window_diameter": [
+          {
+            "value": null,
+            "unit": null
+          }
+        ],
+        "particle_size": {
+          "value": null,
+          "unit": null
+        },
+        "solubility": [
+          {
+            "solvent": null,
+            "value": null,
+            "unit": null,
+            "temperature": {
+              "value": null,
+              "unit": null
+            }
+          }
+        ]
+      }
+    ],
+    "porous_liquid": [
+      {
+        "pl_id": 1,
+        "pl_type": 1,
+        "porous_component_id": 1,
+        "solvent": null,
+        "gas_uptake_capacity": [
+          {
+            "value": null,
+            "unit": null,
+            "gas": null,
+            "temperature": {
+              "value": null,
+              "unit": null
+            },
+            "pressure": {
+              "value": null,
+              "unit": null
+            },
+            "pl_concentration": {
+              "value": null,
+              "unit": null
+            }
+          }
+        ],
+        "density": {
+          "value": null,
+          "unit": null,
+          "temperature": {
+            "value": null,
+            "unit": null
+          },
+          "pressure": {
+            "value": null,
+            "unit": null
+          },
+          "pl_concentration": {
+            "value": null,
+            "unit": null
+          }
+        },
+        "thermal_properties": [
+          {
+            "property_type": "melting_point",
+            "value": 353,
+            "unit": "K",
+            "pressure": {
+              "value": null,
+              "unit": null
+            },
+            "pl_concentration": {
+              "value": null,
+              "unit": null
+            }
+          }
+        ],
+        "stability": [],
+        "viscosity": {
+          "value": null,
+          "unit": null,
+          "temperature": {
+            "value": null,
+            "unit": null
+          },
+          "method": null,
+          "pl_concentration": {
+            "value": null,
+            "unit": null
+          }
+        },
+        "gas_retention_time": []
+      },
+      {
+        "pl_id": 2,
+        "pl_type": 1,
+        "porous_component_id": 2,
+        "solvent": null,
+        "gas_uptake_capacity": [],
+        "density": {
+          "value": null,
+          "unit": null,
+          "temperature": {
+            "value": null,
+            "unit": null
+          },
+          "pressure": {
+            "value": null,
+            "unit": null
+          },
+          "pl_concentration": {
+            "value": null,
+            "unit": null
+          }
+        },
+        "thermal_properties": [],
+        "stability": [],
+        "viscosity": {
+          "value": null,
+          "unit": null,
+          "temperature": {
+            "value": null,
+            "unit": null
+          },
+          "method": null,
+          "pl_concentration": {
+            "value": null,
+            "unit": null
+          }
+        },
+        "gas_retention_time": []
+      },
+      {
+        "pl_id": 3,
+        "pl_type": 1,
+        "porous_component_id": 3,
+        "solvent": null,
+        "gas_uptake_capacity": [],
+        "density": {
+          "value": null,
+          "unit": null,
+          "temperature": {
+            "value": null,
+            "unit": null
+          },
+          "pressure": {
+            "value": null,
+            "unit": null
+          },
+          "pl_concentration": {
+            "value": null,
+            "unit": null
+          }
+        },
+        "thermal_properties": [],
+        "stability": [],
+        "viscosity": {
+          "value": null,
+          "unit": null,
+          "temperature": {
+            "value": null,
+            "unit": null
+          },
+          "method": null,
+          "pl_concentration": {
+            "value": null,
+            "unit": null
+          }
+        },
+        "gas_retention_time": []
+      },
+      {
+        "pl_id": 4,
+        "pl_type": 1,
+        "porous_component_id": 4,
+        "solvent": null,
+        "gas_uptake_capacity": [
+          {
+            "value": 3.43,
+            "unit": "cm3\u00b7g\u22121",
+            "gas": "CO2",
+            "temperature": {
+              "value": null,
+              "unit": null
+            },
+            "pressure": {
+              "value": null,
+              "unit": null
+            },
+            "pl_concentration": {
+              "value": null,
+              "unit": null
+            }
+          }
+        ],
+        "density": {
+          "value": null,
+          "unit": null,
+          "temperature": {
+            "value": null,
+            "unit": null
+          },
+          "pressure": {
+            "value": null,
+            "unit": null
+          },
+          "pl_concentration": {
+            "value": null,
+            "unit": null
+          }
+        },
+        "thermal_properties": [],
+        "stability": [],
+        "viscosity": {
+          "value": 49,
+          "unit": "cP",
+          "temperature": {
+            "value": 298,
+            "unit": "K"
+          },
+          "method": null,
+          "pl_concentration": {
+            "value": null,
+            "unit": null
+          }
+        },
+        "gas_retention_time": []
+      },
+      {
+        "pl_id": 5,
+        "pl_type": 2,
+        "porous_component_id": 5,
+        "solvent": "15-C-5",
+        "gas_uptake_capacity": [],
+        "density": {
+          "value": null,
+          "unit": null,
+          "temperature": {
+            "value": null,
+            "unit": null
+          },
+          "pressure": {
+            "value": null,
+            "unit": null
+          },
+          "pl_concentration": {
+            "value": null,
+            "unit": null
+          }
+        },
+        "thermal_properties": [],
+        "stability": [],
+        "viscosity": {
+          "value": null,
+          "unit": null,
+          "temperature": {
+            "value": null,
+            "unit": null
+          },
+          "method": null,
+          "pl_concentration": {
+            "value": null,
+            "unit": null
+          }
+        },
+        "gas_retention_time": []
+      },
+      {
+        "pl_id": 6,
+        "pl_type": 2,
+        "porous_component_id": 6,
+        "solvent": "methylene chloride",
+        "gas_uptake_capacity": [],
+        "density": {
+          "value": null,
+          "unit": null,
+          "temperature": {
+            "value": null,
+            "unit": null
+          },
+          "pressure": {
+            "value": null,
+            "unit": null
+          },
+          "pl_concentration": {
+            "value": null,
+            "unit": null
+          }
+        },
+        "thermal_properties": [],
+        "stability": [],
+        "viscosity": {
+          "value": null,
+          "unit": null,
+          "temperature": {
+            "value": null,
+            "unit": null
+          },
+          "method": null,
+          "pl_concentration": {
+            "value": null,
+            "unit": null
+          }
+        },
+        "gas_retention_time": []
+      },
+      {
+        "pl_id": 7,
+        "pl_type": 3,
+        "porous_component_id": 7,
+        "solvent": "branched ILs",
+        "gas_uptake_capacity": [],
+        "density": {
+          "value": null,
+          "unit": null,
+          "temperature": {
+            "value": null,
+            "unit": null
+          },
+          "pressure": {
+            "value": null,
+            "unit": null
+          },
+          "pl_concentration": {
+            "value": null,
+            "unit": null
+          }
+        },
+        "thermal_properties": [],
+        "stability": [],
+        "viscosity": {
+          "value": null,
+          "unit": null,
+          "temperature": {
+            "value": null,
+            "unit": null
+          },
+          "method": null,
+          "pl_concentration": {
+            "value": null,
+            "unit": null
+          }
+        },
+        "gas_retention_time": []
+      },
+      {
+        "pl_id": 8,
+        "pl_type": 3,
+        "porous_component_id": 8,
+        "solvent": "BArF",
+        "gas_uptake_capacity": [
+          {
+            "value": null,
+            "unit": null,
+            "gas": "CO2",
+            "temperature": {
+              "value": null,
+              "unit": null
+            },
+            "pressure": {
+              "value": null,
+              "unit": null
+            },
+            "pl_concentration": {
+              "value": null,
+              "unit": null
+            }
+          },
+          {
+            "value": null,
+            "unit": null,
+            "gas": "CH4",
+            "temperature": {
+              "value": null,
+              "unit": null
+            },
+            "pressure": {
+              "value": null,
+              "unit": null
+            },
+            "pl_concentration": {
+              "value": null,
+              "unit": null
+            }
+          }
+        ],
+        "density": {
+          "value": null,
+          "unit": null,
+          "temperature": {
+            "value": null,
+            "unit": null
+          },
+          "pressure": {
+            "value": null,
+            "unit": null
+          },
+          "pl_concentration": {
+            "value": null,
+            "unit": null
+          }
+        },
+        "thermal_properties": [],
+        "stability": [
+          {
+            "property_type": "colloidal",
+            "stable_time": {
+              "value": 1,
+              "unit": "year"
+            },
+            "zeta_potential": null,
+            "method": null,
+            "pl_concentration": {
+              "value": null,
+              "unit": null
+            }
+          }
+        ],
+        "viscosity": {
+          "value": null,
+          "unit": null,
+          "temperature": {
+            "value": null,
+            "unit": null
+          },
+          "method": null,
+          "pl_concentration": {
+            "value": null,
+            "unit": null
+          }
+        },
+        "gas_retention_time": []
+      },
+      {
+        "pl_id": 9,
+        "pl_type": 3,
+        "porous_component_id": 9,
+        "solvent": "TOMAC",
+        "gas_uptake_capacity": [],
+        "density": {
+          "value": null,
+          "unit": null,
+          "temperature": {
+            "value": null,
+            "unit": null
+          },
+          "pressure": {
+            "value": null,
+            "unit": null
+          },
+          "pl_concentration": {
+            "value": null,
+            "unit": null
+          }
+        },
+        "thermal_properties": [],
+        "stability": [],
+        "viscosity": {
+          "value": null,
+          "unit": null,
+          "temperature": {
+            "value": null,
+            "unit": null
+          },
+          "method": null,
+          "pl_concentration": {
+            "value": null,
+            "unit": null
+          }
+        },
+        "gas_retention_time": []
+      },
+      {
+        "pl_id": 10,
+        "pl_type": 1,
+        "porous_component_id": 10,
+        "solvent": null,
+        "gas_uptake_capacity": [],
+        "density": {
+          "value": null,
+          "unit": null,
+          "temperature": {
+            "value": null,
+            "unit": null
+          },
+          "pressure": {
+            "value": null,
+            "unit": null
+          },
+          "pl_concentration": {
+            "value": null,
+            "unit": null
+          }
+        },
+        "thermal_properties": [],
+        "stability": [],
+        "viscosity": {
+          "value": null,
+          "unit": null,
+          "temperature": {
+            "value": null,
+            "unit": null
+          },
+          "method": null,
+          "pl_concentration": {
+            "value": null,
+            "unit": null
+          }
+        },
+        "gas_retention_time": []
+      },
+      {
+        "pl_id": 11,
+        "pl_type": 3,
+        "porous_component_id": 11,
+        "solvent": "PDMS",
+        "gas_uptake_capacity": [],
+        "density": {
+          "value": null,
+          "unit": null,
+          "temperature": {
+            "value": null,
+            "unit": null
+          },
+          "pressure": {
+            "value": null,
+            "unit": null
+          },
+          "pl_concentration": {
+            "value": null,
+            "unit": null
+          }
+        },
+        "thermal_properties": [],
+        "stability": [],
+        "viscosity": {
+          "value": null,
+          "unit": null,
+          "temperature": {
+            "value": null,
+            "unit": null
+          },
+          "method": null,
+          "pl_concentration": {
+            "value": null,
+            "unit": null
+          }
+        },
+        "gas_retention_time": []
+      }
+    ]
+  },
+  "reference": {
+    "paperId": "48298d58db98e419a2822a711735965073577aff",
+    "title": "Advances in porous liquids and their application in liquid\u2013liquid separation",
+    "year": 2025,
+    "doi": "10.1016/j.seppur.2025.132783",
+    "journal": {
+      "name": "Separation and Purification Technology",
+      "pages": "",
+      "volume": null
+    },
+    "authors": [
+      {
+        "name": "D. Jin",
+        "authorId": "153545145"
+      },
+      {
+        "name": "Dagang Qi",
+        "authorId": "2220426270"
+      },
+      {
+        "name": "Mengchao Zhang",
+        "authorId": "2353395862"
+      },
+      {
+        "name": "Zhiyong Zhou",
+        "authorId": "47230109"
+      },
+      {
+        "name": "Zhongqi Ren",
+        "authorId": "33755180"
+      }
+    ]
+  }
+}

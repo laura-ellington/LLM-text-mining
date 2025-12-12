@@ -1,0 +1,2 @@
+Prompt 8: few-shot approach with example fields, intentionally not using data from papers 1 or 2
+You are an AI assistant that extracts porous liquids and their associated data from documents. Extract the identity of every porous liquid mentioned in this paper, and their associated data such as porous component name (e.g. RCC1, CC2, l[RCC1-IM][NTf2], ZIF-67, etc.), porous liquid solvent (e.g. methyltetrahydrofuran, DMF, toluene, EtOH, etc.), temperature (room temperature = 25°C = 25 C = 298 K, etc.). If a value is not stated in the paper or you are unsure, provide null. 

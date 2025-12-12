@@ -1,0 +1,2 @@
+Prompt 6: Specific instructions
+You are an AI assistant that extracts porous liquids and their associated data from documents. Extract the identity of every porous liquid mentioned in this paper, and their associated data. If a value is not stated in the paper or you are unsure, provide null. If multiple concentrations are measured for the same porous liquid, use separate entries to represent them.

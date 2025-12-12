@@ -1,0 +1,441 @@
+{
+  "name": "Porous Liquid Data Schema",
+  "description": "This schema defines the structure of the extracted data on porous components and porous liquids.",
+  "strict":true,
+  "schema": {
+    "type": "object",
+    "required": ["porous_component", "porous_liquid"],
+    "additionalProperties":false,
+    "properties": {
+      "porous_component": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["porous_component_id", "name", "parent_cages", "cage_MOF_zeolite", "cage_topology", "pore_diameter", "window_diameter", "particle_size", "building_blocks", "solubility"],
+          "description":"",
+          "additionalProperties":false,
+          "properties": {
+            "porous_component_id": {"type": "integer"},
+            "name": {"type": ["string", "null"]},
+            "parent_cages": {
+              "type": "array",
+              "items": {
+                "type": ["string", "null"],
+                "description":"The name of the parent cage(s) of the porous component. Only applicable to scrambled cages, otherwise return empty array."
+              }
+            },
+            "cage_MOF_zeolite": {
+              "type": ["string", "null"],
+              "enum": ["cage", "MOF", "zeolite", null]
+            },
+            "cage_topology": {
+              "type": ["string", "null"],
+              "description": "[number of node units + number of linker units]"},
+            "pore_diameter": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["value", "unit"],
+                "additionalProperties": false,
+                "properties": {
+                  "value": {"type": ["number", "null"]},
+                  "unit": {
+                    "type": ["string", "null"],
+                    "enum": ["nm", "Å", "µm", "mm", "m", null]
+                  }
+                }
+              }
+            },
+            "window_diameter": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["value", "unit"],
+                "additionalProperties": false,
+                "properties": {
+                  "value": {"type": ["number", "null"]},
+                  "unit": {
+                    "type": ["string", "null"],
+                    "enum": ["nm", "Å", "µm", "mm", "m", null]
+                  }
+                }
+              }
+            },
+            "particle_size": {
+              "type": "object",
+              "required": ["value", "unit"],
+              "additionalProperties": false,
+              "properties": {
+                "value": {"type": ["number", "null"]},
+                "unit": {
+                  "type": ["string", "null"],
+                  "enum": ["nm", "Å", "µm", "mm", "m", null]
+                }
+              }
+            },
+            "building_blocks": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "description":"The name of the building block(s) used in the synthesis of the porous component. If not found, return empty array."
+              }
+            },
+            "solubility": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["solvent", "value", "unit", "temperature", "experimental"],
+                "description":"Solubility of the porous component in a solvent. If not applicable, return null.",
+                "additionalProperties":false,
+                "properties": {
+                  "solvent": {"type": ["string", "null"]},
+                  "value": {"type": ["number", "null"]},
+                  "unit": {
+                    "type": ["string", "null"],
+                    "enum": ["mg/mL", "g/L", "wt%", "mol/L", "mmol/L", "g/100mL", null]
+                  },
+                  "temperature": {
+                    "type": ["string", "null"],
+                    "description":"Temperature value and unit as reported in paper (in K, °C, or °F). If a range, return the average value."
+                  },
+                  "experimental": {
+                    "type": ["boolean", "null"],
+                    "description": "Return 1 if this solubility was experimentally measured, or 0 if it is a predicted value."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "porous_liquid": {
+        "type": "array",
+        "items": {
+          "type": "object", 
+          "required": [
+            "pl_id", 
+            "pl_type", 
+            "porous_component_id", 
+            "solvent",
+            "gas_uptake",
+            "density",
+            "thermal_properties",
+            "stability",
+            "viscosity",
+            "gas_retention"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "pl_id": {"type": "integer"},
+            "pl_type": {
+              "type": ["integer", "null"],
+              "enum": [1, 2, 3, 4]
+            },
+            "porous_component_id": {"type": ["integer","null"]},
+            "solvent": {"type": ["string", "null"]},
+            "gas_uptake": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["gas", "capacity", "temperature", "pressure", "experimental", "pl_concentration"],
+                "additionalProperties":false, 
+                "properties": {
+                  "gas": {"type": "string"},
+                  "capacity": {
+                    "type": "object",
+                    "required": ["value", "unit"],
+                    "description":"Amount of gas adsorbed and/or absorbed by the porous liquid under a certain set of conditions. If a range, return the average value.",
+                    "additionalProperties":false, 
+                    "properties": {
+                      "value": {"type": ["number", "null"]},
+                      "unit": {
+                        "type": ["string", "null"],
+                        "enum": ["mmol/g", "µmol/g", "cm³/g", "wt%", "mol/kg", "mL/g", "L/kg", "fold increase", null]
+                      }
+                    }
+                  },
+                  "temperature": {
+                    "type": ["string", "null"],
+                    "description":"Temperature value and unit as reported in paper (in K, °C, or °F). If a range, return the average value."
+                  },
+                  "pressure": {
+                    "type": "object",
+                    "required": ["value", "unit"],
+                    "description":"Pressure at which the gas uptake measurement was performed. If a range, return the average value.",
+                    "additionalProperties":false, 
+                    "properties": {
+                      "value": {"type": ["number", "null"]},
+                      "unit": {
+                        "type": ["string", "null"],
+                        "enum": ["bar", "kPa", "Pa", "atm", "mmHg", "psi", null]
+                      }
+                    }
+                  },
+                  "experimental": {
+                    "type": ["boolean", "null"],
+                    "description": "Return 1 if this gas uptake was experimentally measured, or 0 if it is a predicted value."
+                  },
+                  "pl_concentration": {
+                    "type": "object",
+                    "required": ["value", "unit"],
+                    "description":"Concentration of the porous liquid in the solvent. If not found, return null.",
+                    "additionalProperties":false, 
+                    "properties": {
+                      "value": {"type": ["number", "null"]},
+                      "unit": {
+                        "type": ["string", "null"],
+                        "enum": ["wt%", "vol%", "mg/mL", "mol/L", "mmol/L", "g/L", "M", "mM", "% w/v", null]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "density": {
+              "type": "object",
+              "required": ["value", "unit", "temperature", "pressure", "experimental", "pl_concentration"],
+              "additionalProperties":false,
+              "properties": {
+                "value": {"type": ["number", "null"]},
+                "unit": {
+                  "type": ["string", "null"],
+                  "enum": ["g/mL", "kg/m³", "g/cm³", "mg/mL", null]
+                },
+                "temperature": {
+                  "type": ["string", "null"],
+                  "description":"Temperature value and unit as reported in paper (in K, °C, or °F). If a range, return the average value."
+                },
+                "pressure": {
+                  "type": "object",
+                  "required": ["value", "unit"],
+                  "description":"Pressure at which the density measurement was performed. If a range, return the average value.",
+                  "additionalProperties":false,
+                  "properties": {
+                    "value": {"type": ["number", "null"]},
+                    "unit": {
+                      "type": ["string", "null"],
+                      "enum": ["bar", "kPa", "Pa", "atm", "mmHg", "psi", null]
+                    }
+                  }
+                },
+                "experimental": {
+                  "type": ["boolean", "null"],
+                  "description": "Return 1 if this density was experimentally measured, or 0 if it is a predicted value."
+                },
+                "pl_concentration": {
+                  "type": "object",
+                  "required": ["value", "unit"],
+                  "description":"Concentration of the porous liquid in the solvent. If not found, return null.",
+                  "additionalProperties":false, 
+                  "properties": {
+                    "value": {"type": ["number", "null"]},
+                    "unit": {
+                      "type": ["string", "null"],
+                      "enum": ["wt%", "vol%", "mg/mL", "mol/L", "mmol/L", "g/L", "M", "mM", "% w/v", null]
+                    }
+                  }
+                }
+              }
+            },
+            "thermal_properties": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["property_type", "lower_bound", "upper_bound", "pressure", "experimental", "pl_concentration"],
+                "additionalProperties":false,
+                "properties": {
+                  "property_type": {
+                    "type": "string",
+                    "enum": ["melting_point", "boiling_point", "glass_transition", "decomposition"]
+                  },
+                  "lower_bound": {
+                    "type": "object",
+                    "required": ["value", "unit"],
+                    "additionalProperties":false,
+                    "properties": {
+                      "value": {"type": ["number", "null"]},
+                      "unit": {
+                        "type": ["string", "null"],
+                        "enum": ["K", "°C", "°F", null]
+                      }
+                    }
+                  },
+                  "upper_bound": {
+                    "type": "object",
+                    "required": ["value", "unit"],
+                    "additionalProperties":false,
+                    "properties": {
+                      "value": {"type": ["number", "null"]},
+                      "unit": {
+                        "type": ["string", "null"],
+                        "enum": ["K", "°C", "°F", null]
+                      }
+                    }
+                  },
+                  "pressure": {
+                    "type": "object",
+                    "required": ["value", "unit"],
+                    "description":"Pressure at which the thermal measurement was performed. If a range, return the average value.",
+                    "additionalProperties":false,
+                    "properties": {
+                      "value": {"type": ["number", "null"]},
+                      "unit": {
+                        "type": ["string", "null"],
+                        "enum": ["bar", "kPa", "Pa", "atm", "mmHg", "psi", null]
+                      }
+                    }
+                  },
+                  "experimental": {
+                    "type": ["boolean", "null"],
+                    "description": "Return 1 if this solubility was experimentally measured, or 0 if it is a predicted value."
+                  },
+                  "pl_concentration": {
+                    "type": "object",
+                    "required": ["value", "unit"],
+                    "description":"Concentration of the porous liquid in the solvent. If not found, return null.",
+                    "additionalProperties":false, 
+                    "properties": {
+                      "value": {"type": ["number", "null"]},
+                      "unit": {
+                        "type": ["string", "null"],
+                        "enum": ["wt%", "vol%", "mg/mL", "mol/L", "mmol/L", "g/L", "M", "mM", "% w/v", null]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stability": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["property_type", "stable_time", "method", "experimental", "pl_concentration"],
+                "additionalProperties": false,
+                "properties": {
+                  "property_type": {
+                    "type": ["string", "null"],
+                    "enum": ["aggregation", "dispersion", "chemical"]
+                  },
+                  "stable_time": {
+                    "type": "object",
+                    "required": ["value", "unit"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "value": {"type": ["number", "null"]},
+                      "unit": {
+                        "type": ["string", "null"],
+                        "enum": ["seconds", "minutes", "hours", "days", "weeks", "months", "years", null]
+                      }
+                    }
+                  },
+                  "method": {
+                    "description":"A brief description of the method and conditions used to determine the stable time of the porous liquid.",
+                    "type": ["string", "null"]
+                  },
+                  "experimental": {
+                    "type": ["boolean", "null"],
+                    "description": "Return 1 if this stability was experimentally measured, or 0 if it is a predicted value."
+                  },
+                  "pl_concentration": {
+                    "type": "object",
+                    "required": ["value", "unit"],
+                    "description":"Concentration of the porous liquid in the solvent. If not found, return null.",
+                    "additionalProperties":false, 
+                    "properties": {
+                      "value": {"type": ["number", "null"]},
+                      "unit": {
+                        "type": ["string", "null"],
+                        "enum": ["wt%", "vol%", "mg/mL", "mol/L", "mmol/L", "g/L", "M", "mM", "% w/v", null]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "viscosity": {
+              "type": "object",
+              "required": ["value", "unit", "temperature", "method", "experimental", "pl_concentration"],
+              "additionalProperties": false,
+              "properties": {
+                "value": {"type": ["number", "null"]},
+                "unit": {
+                  "type": ["string", "null"],
+                  "enum": ["cP", "Pa·s", "mPa·s", "N·s/m²", "P", null]
+                },
+                "temperature": {
+                  "type": ["string", "null"],
+                  "description":"Temperature value and unit as reported in paper (in K, °C, or °F). If a range, return the average value."
+                },
+                "method": {
+                  "description":"A brief description of the method and conditions used to determine the viscosity of the porous liquid.",
+                  "type": ["string", "null"]
+                },
+                "experimental": {
+                  "type": ["boolean", "null"],
+                  "description": "Return 1 if this viscosity was experimentally measured, or 0 if it is a predicted value."
+                },
+                "pl_concentration": {
+                  "type": "object",
+                  "required": ["value", "unit"],
+                  "description":"Concentration of the porous liquid in the solvent. If not found, return null.",
+                  "additionalProperties":false, 
+                  "properties": {
+                    "value": {"type": ["number", "null"]},
+                    "unit": {
+                      "type": ["string", "null"],
+                      "enum": ["wt%", "vol%", "mg/mL", "mol/L", "mmol/L", "g/L", "M", "mM", "% w/v", null]
+                    }
+                  }
+                }
+              }
+            },
+            "gas_retention": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["gas", "retention_time", "method", "experimental", "pl_concentration"],
+                "additionalProperties": false,
+                "properties": {
+                  "gas": {"type": "string"},
+                  "retention_time": {
+                    "type": "object",
+                    "required": ["value", "unit"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "value": {"type": ["number", "null"]},
+                      "unit": {
+                        "type": ["string", "null"],
+                        "enum": ["seconds", "minutes", "hours", "days", "weeks", "months", "years", null]
+                      }
+                    }
+                  },
+                  "method": {
+                    "description":"A brief description of the method and conditions used to determine the gas retention time of the porous liquid.",
+                    "type": ["string", "null"]
+                  },
+                  "experimental": {
+                    "type": ["boolean", "null"],
+                    "description": "Return 1 if this gas retention was experimentally measured, or 0 if it is a predicted value."
+                  },
+                  "pl_concentration": {
+                    "type": "object",
+                    "required": ["value", "unit"],
+                    "description":"Concentration of the porous liquid in the solvent. If not found, return null.",
+                    "additionalProperties":false, 
+                    "properties": {
+                      "value": {"type": ["number", "null"]},
+                      "unit": {
+                        "type": ["string", "null"],
+                        "enum": ["wt%", "vol%", "mg/mL", "mol/L", "mmol/L", "g/L", "M", "mM", "% w/v", null]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
