@@ -1,44 +1,131 @@
-# LLM-text-mining
-Automated extraction of data from HTML/XML files using LLMs, demonstrated on porous liquids.
+<h1 align="center">
+    LLM-text-mining
+</h1>
 
-## Functionality
-- works for XYZ publishers
-- can start from HTML/XML papers (or JSON if you match example formatting)
-- tailor the workflow to your field; write your own JSON schema to dictate the data to be extracted (e.g. melting point)
+<h4 align="center">Automated extraction of structured data from scientific literature using LLMs</h4>
 
-## Installation
+<p align="center">
+    <a href="#key-features">key features</a> •
+    <a href="#installation">installation</a> •
+    <a href="#workflow">workflow</a> •
+    <a href="#usage">usage</a> •
+    <a href="#citation">citation</a> •
+    <a href="#acknowledgements">acknowledgements</a> •
+    <a href="#license">license</a>
+</p>
 
-Run the following in terminal (tested in Git Bash on Windows only):
-1. git clone https://github.com/laura-ellington/LLM-text-mining.git
-2. cd LLM-text-mining
-3. conda env create --file environment.yml
-4. conda activate LLM_text_mining
-5. git clone https://github.com/CederGroupHub/LimeSoup.git 
-6. in LimeSoup/setup.py, change line 18 to 'lxml==6.0.1’
-7. cd LimeSoup
-8. pip install .
+<br>
 
-Now you're ready to use the workflow!
+## key features
 
-## Workflow
-0. make sure your articles are available in the folder 'papers/html', in either html or xml format as .html or .txt. For traceability, suggest you name them by DOI with hyphens to replace '/', e.g.: 12.345/abc678 becomes 12.345-abc678.txt.
-0. save a straighforward prompt in batches/prompts in the format prompt_3.txt, starting on line 2
-1. article_to_json
-2. 00_json_schema_to_string
-3. 0_create_batch_input
-4. 1_batch_input
-5. 2_batch_status
-6. 3_batch_retrieve
-7. 4_output_manipulation
+<table>
+<tr>
+<td>
 
-Should you need to cancel the extraction of a batch for any reason, use 5_batch_cancel.
+`LLM-text-mining` is a workflow for automated extraction of structured data 
+from scientific literature using large language models (LLMs), demonstrated 
+on the field of porous liquids.
 
-Don't edit extractor_tools, section_extractor, to_json, or utils_6 unless you are intending to change the workflow functionality.
+</td>
+</tr>
 
-## License
-This code is licensed under the MIT License.
+<tr>
+<td>
+
+<img src="./figures/workflow.pdf" alt="workflow" width="2000">
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+* **multi-publisher support** -- parse HTML/XML articles from major scientific 
+publishers including ACS, Elsevier, Springer, Wiley, Nature, RSC, Frontiers,
+T&F, MDPI
+* **customizable extraction** -- define your own JSON schema to specify the 
+data fields to extract (e.g., melting point, synthesis conditions, material 
+properties)
+* **batch processing** -- leverage OpenAI's batch API for efficient, 
+cost-effective processing of large document collections
+* **structured output** -- extract data directly into structured JSON format 
+for seamless database integration
+
+</td>
+</tr>
+</table>
+
+## installation
+
+```bash
+git clone https://github.com/laura-ellington/LLM-text-mining.git
+cd LLM-text-mining
+conda env create --file environment.yml
+conda activate LLM_text_mining
+```
+
+Install the LimeSoup parser:
+
+```bash
+git clone https://github.com/CederGroupHub/LimeSoup.git
+# in LimeSoup/setup.py, change line 18 to 'lxml==6.0.1’
+cd LimeSoup
+pip install .
+cd ..
+```
+
+## workflow
+
+The extraction workflow consists of the following steps:
+
+<img src="./figures/workflow.pdf" alt="workflow" width="2000">
+
+| Step | Script | Description |
+|------|--------|-------------|
+| 0 | `article_to_json.py` | Convert HTML/XML articles to JSON format |
+| 1 | `00_json_schema_to_string.py` | Convert JSON schema to string format |
+| 2 | `0_create_batch_input_jsonl.py` | Create batch input JSONL file |
+| 3 | `1_batch_input.py` | Submit batch to OpenAI API |
+| 4 | `2_batch_status.py` | Check batch processing status |
+| 5 | `3_batch_retrieve.py` | Retrieve completed batch results |
+| 6 | `4_output_manipulation.py` | Process and format output data |
+
+To cancel a batch, use `5_batch_cancel.py`.
+
+## usage
+
+### preparing your data
+
+1. Place your articles in the `papers/html/` folder in HTML or XML format 
+(`.html` or `.txt` extension)
+2. For traceability, name files by DOI with hyphens replacing `/`, e.g., 
+`12.345/abc678` becomes `12.345-abc678.txt`
+
+### customizing extraction
+
+1. Define your JSON schema in `batches/json_schema/` to specify the data 
+fields to extract
+2. Write your extraction prompt in `batches/prompts/` (format: `prompt_N.txt`, 
+content starting on line 2)
+
+### running the workflow
+
+Execute the scripts in order (0-6) as listed in the workflow section above.
+
+## citation
 
 If you use this code in a publication or derivative work, please cite our paper:
-> Your Name et al. (2025), "Title", Journal Name, DOI: xx.xxxx/xxxx
+
+> Author et al. (2025), "Title", Journal Name, DOI: xx.xxxx/xxxx
+
+## acknowledgements
+
+This workflow was developed by Laura Ellington with supervision from Dr Austin Mroz and Prof Kim Jelfs. The code to parse scientific articles was written by Piotr Toka and makes use of [LimeSoup](https://github.com/CederGroupHub/LimeSoup) for 
+parsing scientific articles from multiple publishers.
+
+## license
+
+This project is released under the MIT License. See the [LICENSE](LICENSE) 
+file for details.
 
 We welcome academic and research use. For commercial use, please contact us.
