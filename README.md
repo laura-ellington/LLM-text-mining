@@ -32,7 +32,7 @@ on the field of porous liquids.
 <tr>
 <td>
 
-<img src="./figures/workflow.pdf" alt="workflow" width="2000">
+<img src="./figures/workflow.png" alt="workflow" width="2000">
 
 </td>
 </tr>
@@ -78,7 +78,7 @@ cd ..
 
 The extraction workflow consists of the following steps:
 
-<img src="./figures/workflow.pdf" alt="workflow" width="2000">
+<img src="./figures/workflow.png" alt="workflow" width="2000">
 
 | Step | Script | Description |
 |------|--------|-------------|
