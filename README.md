@@ -78,8 +78,6 @@ cd ..
 
 The extraction workflow consists of the following steps:
 
-<img src="./figures/workflow.png" alt="workflow" width="2000">
-
 | Step | Script | Description |
 |------|--------|-------------|
 | 0 | `article_to_json.py` | Convert HTML/XML articles to JSON format |
