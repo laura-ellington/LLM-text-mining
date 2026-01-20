@@ -44,8 +44,12 @@ def extract_descriptions(obj, descriptions=None):
     return descriptions
 
 def process_schema():
+    # Get repository root (parent of scripts directory)
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    repo_root = os.path.dirname(script_dir)
+    
     # Read schema
-    schema_path = f'batches/json_schema/json_schema_{json_version}.jsonl'
+    schema_path = os.path.join(repo_root, 'batches', 'json_schema', f'json_schema_{json_version}.jsonl')
     schema = read_jsonl_schema(schema_path)
     
     # Initial JSON string with indentation
@@ -66,7 +70,7 @@ def process_schema():
         json_string = json_string.replace(f'"{key}"', f'"{value}"')
     
     # Save result
-    output_dir = 'batches/json_strings'
+    output_dir = os.path.join(repo_root, 'batches', 'json_strings')
     if not os.path.exists(output_dir):
         os.makedirs(output_dir)
     

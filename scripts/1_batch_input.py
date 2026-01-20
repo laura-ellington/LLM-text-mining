@@ -1,4 +1,6 @@
 from openai import OpenAI
+import os
+
 client = OpenAI()
 
 # Script to submit input file to LLM for data extraction
@@ -7,9 +9,13 @@ client = OpenAI()
 filename = "input_gpt-4o-2024-08-06_prompt2_json1_batch1.jsonl"
 description = "test run"
 
+# Get repository root (parent of scripts directory)
+script_dir = os.path.dirname(os.path.abspath(__file__))
+repo_root = os.path.dirname(script_dir)
+
 # uploading batch input file, print info
 batch_input_file = client.files.create(
-    file=open(f"batches/inputs/{filename}", "rb"),
+    file=open(os.path.join(repo_root, "batches", "inputs", filename), "rb"),
     purpose="batch"
 )
 

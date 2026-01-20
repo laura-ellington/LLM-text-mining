@@ -5,9 +5,13 @@ import csv
 from datetime import datetime
 import re  # Add import for regex
 
+# Get repository root (parent of scripts directory)
+script_dir = os.path.dirname(os.path.abspath(__file__))
+repo_root = os.path.dirname(script_dir)
+
 # Update output file and response directory as needed
-input_file = 'batches/outputs/output_gpt-4o-2024-08-06_prompt2_json1_batch1.jsonl'
-output_dir = 'batches/responses'
+input_file = os.path.join(repo_root, 'batches', 'outputs', 'output_gpt-4o-2024-08-06_prompt2_json1_batch1.jsonl')
+output_dir = os.path.join(repo_root, 'batches', 'responses')
 
 def get_base_filename(input_file: str) -> str:
     """Extract base filename without extension and directory, removing 'output_' prefix"""
@@ -35,9 +39,10 @@ def create_null_reference(doi: str = None):
 
 def log_failed_lookup(doi: str, error_msg: str):
     """Log failed paper lookups to a CSV file"""
-    os.makedirs('batches/failed_lookups', exist_ok=True)
+    failed_lookups_dir = os.path.join(repo_root, 'batches', 'failed_lookups')
+    os.makedirs(failed_lookups_dir, exist_ok=True)
     timestamp = datetime.now().strftime('%Y%m%d')
-    filepath = f'batches/failed_lookups/failed_lookups_{timestamp}.csv'
+    filepath = os.path.join(failed_lookups_dir, f'failed_lookups_{timestamp}.csv')
     
     file_exists = os.path.isfile(filepath)
     with open(filepath, 'a', newline='') as f:

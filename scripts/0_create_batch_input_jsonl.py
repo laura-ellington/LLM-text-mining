@@ -75,17 +75,17 @@ def get_sections(filename):
 
     return paper_string
 
-def read_json_string(json_version: str) -> str:
+def read_json_string(json_version: str, repo_root: str) -> str:
     """Read JSON string from file"""
-    filepath = f'batches/json_strings/json_string_{json_version}.txt'
+    filepath = os.path.join(repo_root, 'batches', 'json_strings', f'json_string_{json_version}.txt')
     with open(filepath, 'r', encoding='utf-8') as f:
         return f.read()
 
-def read_prompt(prompt_version: str) -> str:
+def read_prompt(prompt_version: str, repo_root: str) -> str:
     """Read prompt from file, skipping the first line that contains 'Prompt X: [description]. Fallback to default prompt.'"""
     
     try:
-        filepath = f'batches/prompts/prompt_{prompt_version}.txt'
+        filepath = os.path.join(repo_root, 'batches', 'prompts', f'prompt_{prompt_version}.txt')
         with open(filepath, 'r', encoding='utf-8') as f:
             # Skip first line and read the rest
             next(f)  # skip first line
@@ -133,19 +133,20 @@ def count_tokens(text: str) -> int:
         enc = tiktoken.get_encoding("cl100k_base")
         return len(enc.encode(text))
 
-def create_batch_input(json_version: str):
+def create_batch_input(json_version: str, repo_root: str):
     """Create batch input files from JSON string and paper files and prompts"""
     # Read the JSON string once
-    json_string = read_json_string(json_version)
+    json_string = read_json_string(json_version, repo_root)
     # Read the prompt
-    prompt_string = read_prompt(str(prompt_version))
+    prompt_string = read_prompt(str(prompt_version), repo_root)
     # Initialize tracking variables
     current_batch = 1
     current_tokens = 0
     # Ensure output directory exists
-    os.makedirs('batches/inputs/', exist_ok=True)
+    inputs_dir = os.path.join(repo_root, 'batches', 'inputs')
+    os.makedirs(inputs_dir, exist_ok=True)
     # Create first batch file
-    batch_filename = f'batches/inputs/input_{model}_prompt{prompt_version}_json{json_version}_batch{current_batch}.jsonl'
+    batch_filename = os.path.join(inputs_dir, f'input_{model}_prompt{prompt_version}_json{json_version}_batch{current_batch}.jsonl')
     current_file = open(batch_filename, 'w', encoding='utf-8')
     print(f"Creating batch file: {batch_filename}")
     try:
@@ -154,7 +155,7 @@ def create_batch_input(json_version: str):
             # Extract DOI from filename by removing .json extension
             doi = paper[:-5]
             # Get paper content
-            paper_string = get_sections(os.path.join('papers/json', paper))
+            paper_string = get_sections(os.path.join(repo_root, 'papers', 'json', paper))
             # Create batch request
             batch_request = create_batch_request(str(doi), prompt_string, paper_string, json_string)
             # Count tokens accurately using tiktoken
@@ -164,7 +165,7 @@ def create_batch_input(json_version: str):
                 # Close current file and start new one
                 current_file.close()
                 current_batch += 1
-                batch_filename = f'batches/inputs/input_{model}_prompt{prompt_version}_json{json_version}_batch{current_batch}.jsonl'
+                batch_filename = os.path.join(inputs_dir, f'input_{model}_prompt{prompt_version}_json{json_version}_batch{current_batch}.jsonl')
                 current_file = open(batch_filename, 'w', encoding='utf-8')
                 current_tokens = 0
                 print(f"Creating new batch file: {batch_filename}")
@@ -179,11 +180,15 @@ def create_batch_input(json_version: str):
         current_file.close()
         print(f"Batch file {batch_filename} created successfully.")
 
-def get_papers_from_directory() -> list:
+def get_papers_from_directory(repo_root: str) -> list:
     """Get list of paper JSON files from papers directory"""
-    papers_dir = 'papers/json'
+    papers_dir = os.path.join(repo_root, 'papers', 'json')
     return [f for f in os.listdir(papers_dir) if f.endswith('.json')]
 
 if __name__ == "__main__":
-    papers = get_papers_from_directory()
-    create_batch_input(json_version)
+    # Get repository root (parent of scripts directory)
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    repo_root = os.path.dirname(script_dir)
+    
+    papers = get_papers_from_directory(repo_root)
+    create_batch_input(json_version, repo_root)

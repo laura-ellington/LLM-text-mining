@@ -9,11 +9,12 @@ if __name__ == '__main__':
     try:
         # Define absolute paths to ensure consistency
         script_dir = os.path.dirname(os.path.abspath(__file__))
+        repo_root = os.path.dirname(script_dir)  # Parent of scripts directory
         
         # Create necessary directories
-        html_dir = 'papers/html'
-        json_dir = 'papers/json'
-        logs_dir = 'papers/logs'
+        html_dir = os.path.join(repo_root, 'papers', 'html')
+        json_dir = os.path.join(repo_root, 'papers', 'json')
+        logs_dir = os.path.join(repo_root, 'papers', 'logs')
         
         for directory in [html_dir, json_dir, logs_dir]:
             os.makedirs(directory, exist_ok=True)
