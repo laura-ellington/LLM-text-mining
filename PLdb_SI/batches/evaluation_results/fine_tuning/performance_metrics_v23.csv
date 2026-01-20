@@ -1,2 +1,0 @@
-Timestamp,Version,Batch,Request,Choice,True_Positives,False_Positives,True_Negatives,False_Negatives,Precision,Recall,F1,Accuracy,Filepath,Ground_Truth_Path
-2025-04-12 09:31:37,unknown,unknown,1,6,75,11,20,10,0.8721,0.8824,0.8772,0.6466,c:/Users/ellin/Documents/Git/MsciProject/GPT/batches/responses/4o_mini_FT_3_testing_for_run_3/response_prompt2_json23_enums_paper1_r10.1039-c6sc05196k.json,batches/truths/4o_mini_FT_3_testing_for_run_3/truth_prompt2_json23_enums_paper1_r10.1039-c6sc05196k.json
