@@ -1,0 +1,9 @@
+name: LLM_text_mining_figures
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - matplotlib=3.10
+  - numpy=2.2
+  - pandas=2.2
+  - jupyterlab

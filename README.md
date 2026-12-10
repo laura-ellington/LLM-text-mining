@@ -74,6 +74,17 @@ pip install .
 cd ..
 ```
 
+### reproducing paper figures (optional)
+
+The figures in the paper can be regenerated with `PLdb_SI/plots_for_paper_figures.ipynb`.
+This uses a separate, lightweight environment and does not need the extraction workflow installed:
+
+```bash
+conda env create --file PLdb_SI/environment_figures.yml
+conda activate LLM_text_mining_figures
+jupyter lab PLdb_SI/plots_for_paper_figures.ipynb
+```
+
 ## workflow
 
 The extraction workflow consists of the following steps:
