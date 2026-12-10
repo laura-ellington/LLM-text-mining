@@ -118,7 +118,7 @@ If you use this code in a publication or derivative work, please cite our paper:
 
 ## acknowledgements
 
-This workflow was developed by Laura Ellington with supervision from Dr Austin Mroz and Prof Kim Jelfs. The code to parse scientific articles was written by Piotr Toka and makes use of [LimeSoup](https://github.com/CederGroupHub/LimeSoup) for 
+This workflow was developed by Laura Ellington with supervision from Dr Austin Mroz and Prof Kim Jelfs and consultation with Dr Rebecca Greenaway. The code to parse scientific articles was written by Piotr Toka and makes use of [LimeSoup](https://github.com/CederGroupHub/LimeSoup) for 
 parsing scientific articles from multiple publishers.
 
 ## license
